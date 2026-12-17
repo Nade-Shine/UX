@@ -4,8 +4,9 @@ const nameInput = document.getElementById("username");
 const emailInput = document.getElementById("useremail");
 const myForm = document.getElementById("myForm");
 const resultList = document.getElementById("resultList");
-const nameRegExp = /^[А-Яа-яЁё]+(?:[ -][А-Яа-яЁё]+)*$/;
-const emailRegExp = /^[A-Za-z0-9]+@[A-Za-z0-9]+\.[A-Za-z]{2,}$/;
+const nameRegExpRu = /^[А-Яа-яЁё]+(?:[ -][А-Яа-яЁё]+)*$/;
+const nameRegExpEn = /^[A-Za-z]+(?:[ -][A-Za-z]+)*$/;
+const emailRegExp = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 const output = (err, t) => {
   if (err) {
@@ -87,6 +88,10 @@ function validateField(inputElement, regExp) {
 }
 
 nameInput.addEventListener("blur", () => {
+  const nameRegExp = i18next.language === "ru"
+    ? nameRegExpRu
+    : nameRegExpEn;
+
   validateField(nameInput, nameRegExp);
 });
 
@@ -97,7 +102,12 @@ emailInput.addEventListener("blur", () => {
 myForm.addEventListener("submit", function(event) {
   event.preventDefault();
 
-  const isNameValid = validateField(nameInput, nameRegExp);
+  const nameRegExp = i18next.language === "ru"
+  ? nameRegExpRu
+  : nameRegExpEn;
+
+const isNameValid = validateField(nameInput, nameRegExp);
+  
   const isEmailValid = validateField(emailInput, emailRegExp);
 
   if (!isNameValid || !isEmailValid) {
