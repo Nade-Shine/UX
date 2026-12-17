@@ -1,0 +1,52 @@
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./style.css">
+  <title>Улучшаем пользовательский опыт (UX) с помощью CSS-анимаций</title>
+</head>
+<body>
+
+  <button id="btn">Сменить язык</button>
+  <p id="text"></p>
+
+  <div class="container">
+    <form id="myForm">
+      <input
+        type="text"
+        id="username"
+        placeholder="Ваше имя"
+        required
+      >
+
+      <input
+        type="text"
+        id="useremail"
+        placeholder="Почта"
+        required
+      >
+
+      <label class="custom-checkbox">
+        <input type="checkbox" id="subscribe">
+        <span class="checkbox-image"></span>
+        <span id="agreeText">Согласен с условиями</span>
+      </label>
+
+      <button type="submit">Отправить</button>
+    </form>
+
+    <div id="resultBlock">
+      <h3>Введенные данные:</h3>
+      <ul id="resultList"></ul>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/i18next@20.1.0/dist/umd/i18next.min.js"></script>
+  <script src="./script.js"></script>
+
+</body>
+</html>
+
