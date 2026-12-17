@@ -109,6 +109,11 @@ myForm.addEventListener("submit", function(event) {
 const isNameValid = validateField(nameInput, nameRegExp);
   
   const isEmailValid = validateField(emailInput, emailRegExp);
+  console.log("Текущий язык:", i18next.language);
+console.log("Имя:", nameInput.value);
+console.log("Почта:", emailInput.value);
+console.log("Имя прошло проверку:", isNameValid);
+console.log("Почта прошла проверку:", isEmailValid);
 
   if (!isNameValid || !isEmailValid) {
     alert(
