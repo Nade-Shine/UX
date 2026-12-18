@@ -149,7 +149,7 @@ input.invalid {
 }
 
 #resultList li {
-  animation: resultAppear 0.5s ease both;
+  animation: resultAppear 0.8s ease both;
 }
 
 @media (max-width: 600px) {
